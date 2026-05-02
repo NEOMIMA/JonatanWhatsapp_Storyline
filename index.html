@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>רק הגברים - שיחת ווטסאפ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* הגדרות רקע שקוף מסביב לטלפון */
+        body {
+            background-color: transparent;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* סגנון לטלפון עצמו */
+        .phone-mockup {
+            width: 360px;
+            height: 700px;
+            border: 12px solid #1f2937;
+            border-radius: 40px;
+            background-color: #efeae2; /* רקע ווטסאפ סטנדרטי */
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* מגרעת המצלמה בטלפון (Notch) */
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background-color: #1f2937;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            z-index: 50;
+        }
+
+        /* רקע שיחה בסגנון ווטסאפ */
+        .chat-background {
+            background-color: #efeae2;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* אנימציות להודעות */
+        @keyframes messagePopIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .message-animate {
+            animation: messagePopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* פס גלילה מוסתר לעיצוב נקי */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* עיצוב התמונה המטושטשת */
+        .blurred-image-container {
+            position: relative;
+            width: 220px;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+        }
+        
+        .blurred-content {
+            position: absolute;
+            inset: -20px;
+            background: linear-gradient(45deg, #f56565, #ed64a6, #9f7aea);
+            filter: blur(25px);
+            opacity: 0.8;
+        }
+
+        .silhouette-1 {
+            position: absolute;
+            bottom: -10px;
+            right: 30px;
+            width: 80px;
+            height: 160px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 40px 40px 0 0;
+            filter: blur(8px);
+        }
+
+        .silhouette-2 {
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            width: 90px;
+            height: 180px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 45px 45px 0 0;
+            filter: blur(10px);
+        }
+        
+        /* משולשי הבועות (זנבות) */
+        .tail-incoming {
+            position: absolute;
+            top: 0;
+            right: -8px;
+            width: 0;
+            height: 0;
+            border-top: 15px solid #ffffff;
+            border-left: 15px solid transparent;
+        }
+        .tail-outgoing {
+            position: absolute;
+            top: 0;
+            left: -8px;
+            width: 0;
+            height: 0;
+            border-top: 15px solid #dcf8c6;
+            border-right: 15px solid transparent;
+        }
+        
+        /* אנימציית הקלדה */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- מסגרת הטלפון -->
+    <div class="phone-mockup">
+        <div class="phone-notch"></div>
+
+        <!-- כותרת ווטסאפ העליונה -->
+        <div class="bg-[#075e54] text-white flex items-center pt-8 pb-3 px-3 shadow-md z-10">
+            <button class="ml-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-xl ml-3 overflow-hidden border border-gray-300">
+                👊🔥
+            </div>
+            <div class="flex-1">
+                <h1 class="font-semibold text-base leading-tight">רק הגברים 👊🔥</h1>
+                <p class="text-xs text-green-100 truncate w-48" id="typing-status">איתי, יונתן, עידו, רועי</p>
+            </div>
+        </div>
+
+        <!-- אזור השיחה -->
+        <div id="chat-container" class="flex-1 chat-background overflow-y-auto hide-scrollbar p-4 pb-6 flex flex-col gap-4">
+            <!-- ההודעות יתווספו לכאן דרך JavaScript -->
+        </div>
+
+        <!-- אזור הקלדה תחתון -->
+        <div class="bg-gray-100 p-2 flex items-center gap-2 relative z-10 pb-4">
+            <button class="text-gray-500 p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </button>
+            <div class="flex-1 bg-white rounded-full px-4 py-2 flex items-center shadow-sm">
+                <span id="input-text" class="text-gray-400 text-sm">הקלד/י הודעה</span>
+            </div>
+            <button class="bg-[#128C7E] text-white p-3 rounded-full shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd" /></svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // אווטארים שנוצרו במיוחד לפי התיאור
+        const avatars = {
+            'איתי': 'איתי.jpg', // בלונדיני
+            'יונתן': 'יונתן.jpg', // יונתן (מופיע רק כהודעה יוצאת או בתפריטים)
+            'רועי': 'רועי.jpg', // רועי
+            'עידו': 'עידו.jpg' // שחום
+        };
+
+        const colors = {
+            'איתי': 'text-blue-500',
+            'עידו': 'text-red-500',
+            'רועי': 'text-purple-500'
+        };
+
+        // מערך ההודעות
+        const messages = [
+            { sender: 'איתי', type: 'incoming', isImage: true, time: '10:00', delay: 1000 },
+            { sender: 'איתי', type: 'incoming', text: 'חחח חייבים לראות את זה 😏', time: '10:00', delay: 2000 },
+            { sender: 'עידו', type: 'incoming', text: 'יואו איזה מטורף!! 😱🔥', time: '10:01', delay: 3000 },
+            { sender: 'רועי', type: 'incoming', text: 'חחח אין סיכוי שזה אמיתי<br>היא פצצה 🚀', time: '10:02', delay: 4000 },
+            { sender: 'עידו', type: 'incoming', text: 'תראו איך הוא נראה שם…איזה ביטחון יש לו.', time: '10:03', delay: 4000 },
+            { sender: 'איתי', type: 'incoming', text: 'יונתן? מה אומר?<br>נרדמת? 😂', time: '10:05', delay: 3500 },
+            { sender: 'יונתן', type: 'outgoing', text: 'חחח חזק.', time: '10:08', delay: 3500 }
+        ];
+
+        const chatContainer = document.getElementById('chat-container');
+        const statusText = document.getElementById('typing-status');
+        const defaultStatus = 'איתי, יונתן, עידו, רועי';
+
+        // פונקציית השהייה (Sleep)
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // בניית אלמנט הודעה נכנסת (אחרים)
+        function createIncomingMessage(msg) {
+            let content = '';
+            
+            if (msg.isImage) {
+                content = `
+                    <div class="blurred-image-container mb-1">
+                        <div class="blurred-content"></div>
+                        <div class="silhouette-1"></div>
+                        <div class="silhouette-2"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">תמונה</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                content = `<p class="text-[15px] leading-snug text-gray-800 break-words">${msg.text}</p>`;
+            }
+
+            return `
+                <div class="flex items-end w-full max-w-[85%] opacity-0 message-animate">
+                    <img src="${avatars[msg.sender]}" class="w-8 h-8 rounded-full ml-2 shadow-sm border border-gray-200" alt="${msg.sender}">
+                    <div class="relative bg-white rounded-lg rounded-tr-none shadow-sm px-2 pt-2 pb-1 flex flex-col">
+                        <div class="tail-incoming"></div>
+                        <span class="text-[13px] font-bold ${colors[msg.sender]} mb-1 leading-none">${msg.sender}</span>
+                        ${content}
+                        <span class="text-[11px] text-gray-400 text-left mt-1 block">${msg.time}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // בניית אלמנט הודעה יוצאת (עידו - ירוק)
+        function createOutgoingMessage(msg) {
+            return `
+                <div class="flex items-end justify-end w-full max-w-[85%] mr-auto opacity-0 message-animate">
+                    <div class="relative bg-[#dcf8c6] rounded-lg rounded-tl-none shadow-sm px-3 pt-2 pb-1 flex flex-col">
+                        <div class="tail-outgoing"></div>
+                        <p class="text-[15px] leading-snug text-gray-800 break-words">${msg.text}</p>
+                        <div class="flex justify-end items-center gap-1 mt-1">
+                            <span class="text-[11px] text-gray-500">${msg.time}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7M5 13l4 4L19 7" /></svg>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ניהול האנימציה
+        async function runChatAnimation() {
+            // המתנה ראשונית
+            await sleep(1000);
+
+            for (let i = 0; i < messages.length; i++) {
+                const msg = messages[i];
+
+                if (msg.type === 'incoming') {
+                    // הצגת מצב "מקליד..." לפני ההודעה
+                    statusText.innerText = `${msg.sender} מקליד/ה...`;
+                    statusText.classList.replace('text-green-100', 'text-white');
+                    
+                    // זמן ההקלדה
+                    await sleep(msg.delay * 0.7); 
+                    
+                    // הוספת ההודעה למסך והחזרת הסטטוס
+                    statusText.innerText = defaultStatus;
+                    statusText.classList.replace('text-white', 'text-green-100');
+                } else if (msg.type === 'outgoing') {
+                    // אנימציית הקלדה בתיבת הטקסט התחתונה עבור יונתן (המשתמש)
+                    const inputText = document.getElementById('input-text');
+                    inputText.classList.remove('text-gray-400');
+                    inputText.classList.add('text-black');
+                    inputText.innerHTML = '';
+                    
+                    // הקלדה תו אחר תו ליצירת תחושה אנושית
+                    const chars = msg.text.split('');
+                    for(let char of chars) {
+                        inputText.innerHTML += char;
+                        await sleep(100 + Math.random() * 50); // מהירות הקלדה משתנה
+                    }
+                    await sleep(400); // המתנה קלה לפני ה"שליחה"
+                    
+                    // ניקוי תיבת הטקסט חזרה למצב ריק
+                    inputText.classList.remove('text-black');
+                    inputText.classList.add('text-gray-400');
+                    inputText.innerText = 'הקלד/י הודעה';
+                }
+                
+                const messageHTML = msg.type === 'incoming' 
+                    ? createIncomingMessage(msg) 
+                    : createOutgoingMessage(msg);
+                
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = messageHTML;
+                chatContainer.appendChild(wrapper.firstElementChild);
+
+                // גלילה חלקה למטה
+                chatContainer.scrollTo({
+                    top: chatContainer.scrollHeight,
+                    behavior: 'smooth'
+                });
+
+                // המתנה קלה אחרי שליחת ההודעה ולפני ההודעה הבאה
+                await sleep(msg.delay * 0.3);
+            }
+        }
+
+        // הפעלת האנימציה מיד עם טעינת הדף
+        window.onload = runChatAnimation;
+    </script>
+</body>
+</html>
